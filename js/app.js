@@ -58,53 +58,45 @@
 
   window.addEventListener("resize", resizeCanvas);
 
-
-
-
-
-
-
-
-//   // About Section Scroll Animation
-
-// const aboutSection = document.querySelector("#about");
-
-// const aboutObserver = new IntersectionObserver(
-//   (entries) => {
-//     entries.forEach((entry) => {
-//       if (entry.isIntersecting) {
-//         entry.target.classList.add("visible");
-
-//         aboutObserver.unobserve(entry.target);
-//       }
-//     });
-//   },
-//   {
-//     threshold: 0.15
-//   }
-// );
-
-// aboutObserver.observe(aboutSection);
-
-
-
 // About Section Scroll Animation
-
 const aboutSection = document.querySelector("#about");
-
-const aboutObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-
-        aboutObserver.unobserve(entry.target);
-      }
-    });
-  },
-  {
-    threshold: 0.15
-  }
+const horizontalSections = document.querySelectorAll(
+  "#about ~ .scroll-reveal-horizontal"
 );
+if (aboutSection || horizontalSections.length) {
+  const header = document.querySelector(".site-header");
+  let scrollAnimationFrame = 0;
 
-aboutObserver.observe(aboutSection);
+  function getScrollProgress(section, headerBottom) {
+    const sectionTop = section.getBoundingClientRect().top;
+    const travelDistance = Math.max(1, window.innerHeight - headerBottom);
+    return Math.min(
+      1,
+      Math.max(0, (window.innerHeight - sectionTop) / travelDistance)
+    );
+  }
+
+  function updateScrollAnimations() {
+    if (scrollAnimationFrame) return;
+
+    scrollAnimationFrame = requestAnimationFrame(() => {
+      scrollAnimationFrame = 0;
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+
+      if (aboutSection) {
+        const progress = getScrollProgress(aboutSection, headerBottom);
+        aboutSection.style.setProperty("--about-scroll-y", `${-56 * (1 - progress)}px`);
+        aboutSection.style.setProperty("--about-scroll-scale", `${0.92 + 0.08 * progress}`);
+      }
+
+      horizontalSections.forEach((section) => {
+        const progress = getScrollProgress(section, headerBottom);
+        section.style.setProperty("--section-scroll-x", `${72 * (1 - progress)}px`);
+      });
+    });
+  }
+
+  window.addEventListener("scroll", updateScrollAnimations, { passive: true });
+  window.addEventListener("resize", updateScrollAnimations);
+  updateScrollAnimations();
+}
