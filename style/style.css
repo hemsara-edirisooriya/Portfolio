@@ -186,7 +186,7 @@ ul { list-style: none; }
 h4 { margin-bottom: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; }
 .list li { padding: 8px 0; border-bottom: 1px solid #1d2948; }
 
-/* Works */
+/* MY PROJECTS */
 .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
 .work {
   position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius);
@@ -196,12 +196,28 @@ h4 { margin-bottom: 14px; color: var(--accent); text-transform: uppercase; lette
 .work:hover { transform: translateY(-6px); }
 .work-info { width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
 .work-info span { font-size: .85rem; opacity: .85; }
-.c1 { background: linear-gradient(135deg, #667eea, #764ba2); }
-.c2 { background: linear-gradient(135deg, #c79081, #dfa579); }
-.c3 { background: linear-gradient(135deg, #111111, #111111); }
-.c4 { background: linear-gradient(135deg, #485563, #29323c); }
-.c5 { background: linear-gradient(135deg, #f6d365, #fda085); }
-.c6 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.c1 { background-image: url('../assets/img/Screenshot%202026-12-01%20135213.png');}
+.c2 { background-image: url('../assets/img/POS System.png'); }
+.c3 { background-image: url('../assets/img/Weather app.png'); }
+.c4 { background-image: url('../assets/img/Employee Management System.png'); }
+/* .c5 { background: linear-gradient(135deg, #f6d365, #fda085); }
+.c6 { background: linear-gradient(135deg, #43e97b, #38f9d7); } */
+
+.work {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.work-info {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, .7)
+    );
+}
+
 
 /* Testimonials + stats */
 blockquote { background: #060d20; padding: 30px; border-radius: var(--radius); border-left: 4px solid var(--accent); box-shadow: 0 18px 45px rgba(0, 0, 0, .22); }
